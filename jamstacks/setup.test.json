@@ -1,0 +1,28 @@
+{
+  "domain": "anvil-chene.example",
+  "values": {
+    "name": "Anvil & Chêne Strength",
+    "timeZone": "Europe/London",
+    "description": "Personal barbell and kettlebell coaching in Clifton, Bristol. 1:1 sessions, small-group blocks, remote plans and a free intro call.",
+    "headline": "Lift well for life ahead.",
+    "introduction": "Personal barbell coaching for busy people: two coaches, one Clifton studio, and a steady weekly plan.",
+    "email": "hello@anvil-chene.example",
+    "phone": "+44 117 496 0382",
+    "address": {
+      "streetAddress": "19 Whiteladies Road",
+      "addressLocality": "Bristol",
+      "addressRegion": "",
+      "postalCode": "BS8 2PB",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "07:00–19:30",
+      "tuesday": "07:00–19:30",
+      "wednesday": "",
+      "thursday": "07:00–19:30",
+      "friday": "07:00–18:00",
+      "saturday": "08:00–12:00",
+      "sunday": ""
+    }
+  }
+}

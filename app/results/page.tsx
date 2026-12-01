@@ -11,8 +11,7 @@ import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Results',
-  description:
-    'Client strength logbooks, before-and-after lift numbers and testimonials from Forge Strength Coaching in Pittsburgh.',
+  description: `Client strength logbooks, before-and-after lift numbers and testimonials from ${business.name} in Pittsburgh.`,
   alternates: { canonical: absoluteUrl('/results/') },
 };
 

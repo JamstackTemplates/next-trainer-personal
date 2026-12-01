@@ -19,9 +19,11 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="font-display-poster text-6xl text-band-ink sm:text-7xl">{business.wordmark}</p>
-            <p className="mt-2 font-mono text-xs font-bold tracking-[0.3em] text-temper-straw uppercase">
-              {business.wordmarkSub}
-            </p>
+            {business.wordmarkSub ? (
+              <p className="mt-2 font-mono text-xs font-bold tracking-[0.3em] text-temper-straw uppercase">
+                {business.wordmarkSub}
+              </p>
+            ) : null}
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-band-muted">
               {business.introduction}
             </p>
@@ -32,32 +34,36 @@ export function SiteFooter() {
 
           <div className="md:col-span-4">
             <h2 className="font-mono text-xs font-bold tracking-[0.18em] text-temper-straw uppercase">
-              Studio &amp; Hours
+              {business.hours.length > 0 ? 'Studio & Hours' : 'Contact'}
             </h2>
             <address className="mt-3 space-y-2 font-mono text-sm not-italic text-band-ink">
-              <p>{business.address.formatted}</p>
+              {business.address.formatted ? <p>{business.address.formatted}</p> : null}
               <p>
                 <a className="underline hover:text-temper-straw" href={`mailto:${business.email}`}>
                   {business.email}
                 </a>
               </p>
-              <p>
-                <a
-                  className="underline hover:text-temper-straw"
-                  href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
-                >
-                  {business.phone}
-                </a>
-              </p>
+              {business.phone ? (
+                <p>
+                  <a
+                    className="underline hover:text-temper-straw"
+                    href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                  >
+                    {business.phone}
+                  </a>
+                </p>
+              ) : null}
             </address>
-            <dl className="mt-4 space-y-1 font-mono text-xs text-band-muted">
-              {business.hoursSummary.map(row => (
-                <div key={row.label} className="flex max-w-xs justify-between gap-4">
-                  <dt>{row.label}</dt>
-                  <dd className="text-band-ink">{row.time}</dd>
-                </div>
-              ))}
-            </dl>
+            {business.hours.length > 0 ? (
+              <dl className="mt-4 space-y-1 font-mono text-xs text-band-muted">
+                {business.hoursSummary.map(row => (
+                  <div key={row.label} className="flex max-w-xs justify-between gap-4">
+                    <dt>{row.label}</dt>
+                    <dd className="text-band-ink">{row.time}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
           </div>
 
           <div className="md:col-span-3">

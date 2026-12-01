@@ -1,0 +1,496 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Coaching studio name",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120,
+        "description": "Short display headline at the top of the homepage."
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your coaching studio in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Studio address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "State or region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode or ZIP",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "US"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Studio hours",
+        "description": "Use 24-hour times such as 06:00–20:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "06:00–20:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "06:00–20:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "06:00–20:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "06:00–20:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "06:00–20:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:00–13:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–13:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/coaching/page.tsx": "3ceb5414584c7311248877bdad33cf4b0a2333bae1f3739d428d88cf90a8f94c",
+    "app/page.tsx": "573334ed4cbdf436483ea230656b398a3b127995b429afb3795a800d493f335e",
+    "app/programs/page.tsx": "354c31bca10ebf358fcf08d8eb20db6037550f3e898af0c7af2b87f2ea30ecb1",
+    "app/results/page.tsx": "e8d3ffc64b8bf41c043b7b705a6535e702183049e84f3f7b176b8a645217c1cb",
+    "components/site-footer.tsx": "33afad75e228198caeb4642b466a1e4bf91329327a482f06e06270f86f609a39",
+    "components/studio-details.tsx": "0b5baf3db46a4ce5dc876fc94a0358f32f7f857bcd07e306e10923fe5f73c2f2",
+    "content/business.ts": "daeea5038f6b12dc34e9ce2f06ab3b68c2520c2e3a67a7495a250b7a8c96c2c7",
+    "site.config.json": "59cdb5867fc6ede158728789ba66b8e6866df743cfd1d36602c8621d5d472b63"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Get strong. Stay strong.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Barbell coaching for real adults: two coaches, one Strip District studio, a plan built around your week.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"coach@forgestrength.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(412) 555-0147\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"2214 Penn Avenue, Pittsburgh, PA, 15222, US\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>.+), (?<city>[^,]+), (?<region>[^,]+), (?<postal>[^,]+), (?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress",
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode",
+              "address.addressCountry"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Fr 06:00–20:00; Sa 07:00–13:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekday>[^;]+); Sa (?<saturday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "Strip District, Pittsburgh",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "empty": "In-person & remote"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "Two racks on Penn Avenue",
+      "replace": "Visit the studio"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/coaching/page.tsx",
+      "find": "tour the Strip District studio",
+      "replace": "tour our studio"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/coaching/page.tsx",
+      "find": "2214 Penn Avenue",
+      "format": "jsxText",
+      "fromField": "address.streetAddress",
+      "empty": "The studio"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/coaching/page.tsx",
+      "find": "Inside the Strip District studio",
+      "replace": "Inside the studio"
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "app/programs/page.tsx",
+      "find": "Forge Remote",
+      "replace": "Remote"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/programs/page.tsx",
+      "find": " in Pittsburgh",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/results/page.tsx",
+      "find": " in Pittsburgh",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": "            <p className=\"mt-5 font-mono text-xs tracking-[0.06em] text-band-muted\">\n              Sample business for the Jamstacks gallery. All client names and figures are fictitious.\n            </p>\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": " · Strip District, Pittsburgh",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "prefix": " · "
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/studio-details.tsx",
+      "find": "(\n  <>2214 Penn Avenue · Strip District</>\n)",
+      "project": {
+        "parts": [
+          "(\n  <>",
+          {
+            "fields": [
+              "address.streetAddress",
+              "address.addressLocality"
+            ],
+            "separator": " · "
+          },
+          "</>\n)"
+        ],
+        "unlessEmpty": [
+          "address.streetAddress"
+        ],
+        "empty": "null"
+      }
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Barbell coaching for real adults: two coaches, one Strip District studio, a plan built around your week.\"",
+      "format": "tsValue",
+      "replace": "Barbell coaching for real adults: two coaches, one focused studio, a plan built around your week."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"In Pittsburgh’s Strip District, a five-minute walk from the Senator John Heinz History Center.\"",
+      "format": "tsValue",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Street parking on Penn Avenue; bike rack right outside the door.\"",
+      "format": "tsValue",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Remote programming serves clients anywhere in the US.\"",
+      "format": "tsValue",
+      "replace": "Remote programming available."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "Park on Penn Avenue or lock your bike out front, grab water,",
+      "replace": "Grab water"
+    }
+  ]
+}

@@ -1,4 +1,22 @@
-import type { OpeningHours } from '../lib/hours.ts';
+import config from '../site.config.json' with { type: 'json' };
+import { parseOpeningHours, summarizeHours, type OpeningHours } from '../lib/hours.ts';
+
+/** Bindable business identity literals (managed by jamstacks/setup.json). */
+export const studioName: string = config.name;
+const nameParts = studioName.trim().split(/\s+/);
+const wordmarkSplit = nameParts[1] === '&' && nameParts.length >= 3 ? 3 : 1;
+export const wordmark: string = (nameParts.slice(0, wordmarkSplit).join(' ') || studioName).toUpperCase();
+export const wordmarkSub: string = nameParts.slice(wordmarkSplit).join(' ').toUpperCase();
+export const headline: string = "Get strong. Stay strong.";
+export const introduction: string = "Barbell coaching for real adults: two coaches, one Strip District studio, a plan built around your week.";
+export const publicEmail: string = "coach@forgestrength.example";
+export const publicPhone: string = "(412) 555-0147";
+export const mapAddress: string = "2214 Penn Avenue, Pittsburgh, PA, 15222, US";
+export const addressDirections: string = "In Pittsburgh’s Strip District, a five-minute walk from the Senator John Heinz History Center.";
+export const addressParking: string = "Street parking on Penn Avenue; bike rack right outside the door.";
+export const remoteCoverage: string = "Remote programming serves clients anywhere in the US.";
+export const openingSchedule: string = "Mo-Fr 06:00–20:00; Sa 07:00–13:00";
+export const openingHours: OpeningHours[] = parseOpeningHours(openingSchedule);
 
 export type TemperColour = 'straw' | 'bronze' | 'purple' | 'blue';
 
@@ -44,12 +62,6 @@ export interface FaqEntry {
 }
 
 export interface BusinessAddress {
-  street: string;
-  locality: string;
-  region: string;
-  postalCode: string;
-  country: string;
-  neighborhood: string;
   formatted: string;
   directions: string;
   parking: string;
@@ -100,41 +112,21 @@ export interface Business {
 }
 
 export const business: Business = {
-  name: 'Forge Strength Coaching',
-  wordmark: 'FORGE',
-  wordmarkSub: 'STRENGTH COACHING',
-  tagline: 'Get strong. Stay strong.',
-  introduction:
-    'Barbell coaching for real adults: two coaches, one Strip District studio, a plan built around your week.',
-  email: 'coach@forgestrength.example',
-  phone: '(412) 555-0147',
+  name: studioName,
+  wordmark,
+  wordmarkSub,
+  tagline: headline,
+  introduction,
+  email: publicEmail,
+  phone: publicPhone,
   address: {
-    street: '2214 Penn Avenue',
-    locality: 'Pittsburgh',
-    region: 'PA',
-    postalCode: '15222',
-    country: 'US',
-    neighborhood: 'Strip District',
-    formatted: '2214 Penn Avenue, Pittsburgh, PA 15222',
-    directions:
-      'In Pittsburgh’s Strip District, a five-minute walk from the Senator John Heinz History Center.',
-    parking: 'Street parking on Penn Avenue; bike rack right outside the door.',
-    remoteCoverage: 'Remote programming serves clients anywhere in the US.',
+    formatted: mapAddress,
+    directions: addressDirections,
+    parking: addressParking,
+    remoteCoverage,
   },
-  hours: [
-    { day: 'Monday', opens: '06:00', closes: '20:00' },
-    { day: 'Tuesday', opens: '06:00', closes: '20:00' },
-    { day: 'Wednesday', opens: '06:00', closes: '20:00' },
-    { day: 'Thursday', opens: '06:00', closes: '20:00' },
-    { day: 'Friday', opens: '06:00', closes: '20:00' },
-    { day: 'Saturday', opens: '07:00', closes: '13:00' },
-    { day: 'Sunday' },
-  ],
-  hoursSummary: [
-    { label: 'Mon – Fri', time: '6:00am – 8:00pm' },
-    { label: 'Saturday', time: '7:00am – 1:00pm' },
-    { label: 'Sunday', time: 'Closed' },
-  ],
+  hours: openingHours,
+  hoursSummary: summarizeHours(openingHours),
   methodPhases: [
     {
       id: 'assess',

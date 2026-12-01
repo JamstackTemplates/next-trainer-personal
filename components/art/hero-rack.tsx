@@ -18,7 +18,7 @@ export function HeroRack({ className = '' }: { className?: string }) {
     <svg
       viewBox="0 0 640 580"
       role="img"
-      aria-label="Illustration of a lifter locked out at the top of a deadlift in front of a squat rack at 6am, with temper-coloured plates, chalk dust and a Strip District brick window"
+      aria-label="Illustration of a lifter locked out at the top of a deadlift in front of a squat rack at 6am, with temper-coloured plates, chalk dust and a brick window"
       className={`h-auto w-full select-none ${className}`}
     >
       <defs>

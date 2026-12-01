@@ -9,7 +9,7 @@ import {
   ProofStrip,
   VisitBand,
 } from '../components/home-sections';
-import { business } from '../content/business';
+import { business, headline } from '../content/business';
 import { coaches } from '../content/coaches';
 import { programs } from '../content/programs';
 import { testimonials } from '../content/testimonials';
@@ -31,17 +31,14 @@ export default function HomePage() {
       <HomeHero>
         <HomeHero.Lead>
           <HomeHero.StatusLine />
-          <HomeHero.Heading lineOne="Get strong." lineTwo="Stay strong." />
+          <HomeHero.Heading text={headline} />
           <HomeHero.Underline />
         </HomeHero.Lead>
 
         <HomeHero.Art />
 
         <HomeHero.Body>
-          <HomeHero.Introduction>
-            Barbell coaching for real adults: two coaches, one Strip District studio, a plan built
-            around your week.
-          </HomeHero.Introduction>
+          <HomeHero.Introduction>{business.introduction}</HomeHero.Introduction>
           <HomeHero.Actions
             primaryLabel="Book a free consultation call"
             secondaryLabel="See the programs"

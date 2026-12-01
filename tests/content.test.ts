@@ -14,11 +14,10 @@ import { transformations, validateTransformations } from '../content/transformat
 import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 
 test('business content has actionable required fields', () => {
-  for (const key of ['name', 'tagline', 'introduction', 'email', 'phone'] as const) {
+  for (const key of ['name', 'tagline', 'introduction', 'email'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
-  assert.ok(business.address.formatted.includes('2214 Penn Avenue'));
   assert.ok(business.enquiries.title.trim(), 'business.enquiries.title: required');
   assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
   assert.ok(business.enquiries.usefulToInclude.length >= 3, 'business.enquiries.usefulToInclude: include message guidance');
@@ -180,10 +179,22 @@ test('structured data is ExerciseGym with USD offers derived from programs and e
   assert.equal(schema['@type'], 'ExerciseGym');
   assert.equal(schema.name, business.name);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.telephone, business.phone);
-  assert.equal(schema.address['@type'], 'PostalAddress');
-  assert.equal(schema.address.streetAddress, business.address.street);
-  assert.equal(schema.openingHoursSpecification.length, 6, 'Mon–Sat open, Sunday omitted');
+  if (business.phone) {
+    assert.equal(schema.telephone, business.phone);
+  } else {
+    assert.equal(schema.telephone, undefined);
+  }
+  if (business.address.formatted) {
+    assert.equal(schema.address, business.address.formatted);
+  } else {
+    assert.equal(schema.address, undefined);
+  }
+  const openCount = business.hours.filter(entry => entry.opens && entry.closes).length;
+  if (openCount > 0) {
+    assert.equal(schema.openingHoursSpecification?.length, openCount);
+  } else {
+    assert.equal(schema.openingHoursSpecification, undefined);
+  }
   assert.equal(schema.makesOffer.length, programs.length);
 
   for (const program of programs) {

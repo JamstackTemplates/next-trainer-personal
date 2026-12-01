@@ -4,7 +4,7 @@ import {
   type PlateWeightLb,
   type Program,
 } from '../../content/programs';
-import type { TemperColour } from '../../content/business';
+import { business, type TemperColour } from '../../content/business';
 import { SiteLink } from '../site-link';
 import { TEMPER_VAR } from './temper-helpers';
 
@@ -89,7 +89,7 @@ export function Plate({
           letterSpacing: '0.16em',
         }}
       >
-        FORGE
+        {business.wordmark.split(/\s+/)[0]}
       </text>
 
       {/* Stamped program code across upper/centre hub flange */}

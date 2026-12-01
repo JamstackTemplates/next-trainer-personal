@@ -1,8 +1,9 @@
 import { useId } from 'react';
+import { business } from '../../content/business';
 
 /**
- * Top-down architectural studio plan of 2214 Penn Avenue:
- * Two power racks, deadlift platform, 40-ft sled lane, kettlebell shelf, chalk stand & Penn Ave entry.
+ * Top-down architectural studio plan:
+ * Two power racks, deadlift platform, 40-ft sled lane, kettlebell shelf, chalk stand & entry.
  */
 export function StudioPlan({ className = '' }: { className?: string }) {
   const rawId = useId();
@@ -13,7 +14,7 @@ export function StudioPlan({ className = '' }: { className?: string }) {
     <svg
       viewBox="0 0 640 380"
       role="img"
-      aria-label="Top-down floor plan of the Forge Strength Coaching studio showing two power racks, deadlift platform, sled lane, kettlebell shelf and Penn Avenue entrance"
+      aria-label={`Top-down floor plan of the ${business.name} studio showing two power racks, deadlift platform, sled lane, kettlebell shelf and front entrance`}
       className={`h-auto w-full select-none ${className}`}
     >
       <defs>

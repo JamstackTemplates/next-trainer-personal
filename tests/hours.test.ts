@@ -4,6 +4,7 @@ import { business } from '../content/business.ts';
 import {
   DAYS,
   openingLabel,
+  parseOpeningHours,
   studioOpeningStatus,
   validateHours,
   type OpeningHours,
@@ -12,13 +13,22 @@ import {
 const sampleHours: OpeningHours[] = DAYS.map(day =>
   day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' },
 );
+const fixtureStudioHours: OpeningHours[] = parseOpeningHours('Mo-Fr 06:00–20:00; Sa 07:00–13:00');
 const atSample = (date: string, zone = 'America/New_York') =>
   openingLabel(sampleHours, zone, new Date(date));
 const atStudio = (date: string, zone = 'America/New_York') =>
-  studioOpeningStatus(business.hours, zone, new Date(date));
+  studioOpeningStatus(fixtureStudioHours, zone, new Date(date));
+
+test('configured studio hours form a valid schedule when supplied', () => {
+  if (business.hours.length > 0) {
+    assert.doesNotThrow(() => validateHours(business.hours));
+  }
+  assert.deepEqual(parseOpeningHours(''), []);
+  assert.equal(studioOpeningStatus([], 'America/New_York').state, 'unknown');
+});
 
 test('Forge studio hours: Monday boundaries, Saturday close, Sunday closed all day', () => {
-  assert.doesNotThrow(() => validateHours(business.hours));
+  assert.doesNotThrow(() => validateHours(fixtureStudioHours));
 
   // Monday 2026-11-16 (EST = UTC-5)
   assert.deepEqual(atStudio('2026-11-16T10:59:00Z'), {

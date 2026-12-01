@@ -5,11 +5,19 @@
   "type": "trainer",
   "style": "personal",
   "internal": false,
-  "components": ["support-form"],
+  "components": [
+    "support-form"
+  ],
   "configFile": "site.config.json",
+  "setup": {
+    "path": "jamstacks/setup.json",
+    "sha256": "1bdf6bbeaca9cf8c947b233859b6902f07aabbe6e56472049d1909a3a0dad93f"
+  },
   "screenshots": {
     "light": "jamstacks/home-light.jpg",
     "dark": "jamstacks/home-dark.jpg",
-    "theme": { "strategy": "media" }
+    "theme": {
+      "strategy": "media"
+    }
   }
 }

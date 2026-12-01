@@ -439,45 +439,61 @@ export function StudioDetailsBand({
           </div>
         </div>
 
-        <div className="mt-12 grid items-start gap-10 border-t border-band-line pt-12 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <h3 className="font-mono text-xs font-bold tracking-[0.16em] text-temper-straw uppercase">
-              Address &amp; Hours
-            </h3>
-            <p className="flex items-start gap-2 font-mono text-sm font-bold text-band-ink">
-              <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-temper-straw" />
-              <span>{business.address.formatted}</span>
-            </p>
-            <p className="text-sm leading-relaxed text-band-muted">{business.address.directions}</p>
-            <p className="text-sm text-band-muted">{business.address.parking}</p>
+        {business.address.formatted || business.hours.length > 0 ? (
+          <div className="mt-12 grid items-start gap-10 border-t border-band-line pt-12 lg:grid-cols-12">
+            <div className={`space-y-4 ${business.address.formatted ? 'lg:col-span-5' : 'lg:col-span-8'}`}>
+              <h3 className="font-mono text-xs font-bold tracking-[0.16em] text-temper-straw uppercase">
+                {business.address.formatted && business.hours.length > 0
+                  ? 'Address & Hours'
+                  : business.address.formatted
+                    ? 'Address'
+                    : 'Hours'}
+              </h3>
+              {business.address.formatted ? (
+                <p className="flex items-start gap-2 font-mono text-sm font-bold text-band-ink">
+                  <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-temper-straw" />
+                  <span>{business.address.formatted}</span>
+                </p>
+              ) : null}
+              {business.address.directions ? (
+                <p className="text-sm leading-relaxed text-band-muted">{business.address.directions}</p>
+              ) : null}
+              {business.address.parking ? (
+                <p className="text-sm text-band-muted">{business.address.parking}</p>
+              ) : null}
 
-            <div className="border border-band-line bg-band-surface p-4">
-              <OpenBadge hours={business.hours} className="text-band-ink" />
-              <dl className="mt-3 space-y-1 font-mono text-xs">
-                {business.hoursSummary.map(row => (
-                  <div key={row.label} className="flex justify-between gap-4">
-                    <dt className="text-band-muted">{row.label}</dt>
-                    <dd className="font-bold text-band-ink">{row.time}</dd>
-                  </div>
-                ))}
-              </dl>
-              <TimeZoneNote className="text-band-muted" />
+              {business.hours.length > 0 ? (
+                <div className="border border-band-line bg-band-surface p-4">
+                  <OpenBadge hours={business.hours} className="text-band-ink" />
+                  <dl className="mt-3 space-y-1 font-mono text-xs">
+                    {business.hoursSummary.map(row => (
+                      <div key={row.label} className="flex justify-between gap-4">
+                        <dt className="text-band-muted">{row.label}</dt>
+                        <dd className="font-bold text-band-ink">{row.time}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <TimeZoneNote className="text-band-muted" />
+                </div>
+              ) : null}
+
+              <div className="pt-2">
+                <SiteLink href="/contact/" className="button">
+                  Book a free consultation call
+                </SiteLink>
+              </div>
             </div>
 
-            <div className="pt-2">
-              <SiteLink href="/contact/" className="button">
-                Book a free consultation call
-              </SiteLink>
-            </div>
+            {business.address.formatted ? (
+              <div className="border-2 border-band-line bg-band-surface p-2.5 lg:col-span-7">
+                <GoogleMap
+                  address={business.address.formatted}
+                  title={`Map showing ${business.name} at ${business.address.formatted}`}
+                />
+              </div>
+            ) : null}
           </div>
-
-          <div className="border-2 border-band-line bg-band-surface p-2.5 lg:col-span-7">
-            <GoogleMap
-              address={business.address.formatted}
-              title={`Map showing ${business.name} in Pittsburgh's Strip District`}
-            />
-          </div>
-        </div>
+        ) : null}
       </div>
       <KnurlStrip />
     </section>

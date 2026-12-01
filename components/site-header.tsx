@@ -29,9 +29,11 @@ export function SiteHeader() {
             <span className="font-display-tight text-lg tracking-[-0.03em] text-band-ink sm:text-2xl">
               {business.wordmark}
             </span>
-            <span className="mt-0.5 font-mono text-[0.55rem] font-bold tracking-[0.16em] text-band-muted uppercase sm:text-[0.66rem] sm:tracking-[0.2em]">
-              {business.wordmarkSub}
-            </span>
+            {business.wordmarkSub ? (
+              <span className="mt-0.5 font-mono text-[0.55rem] font-bold tracking-[0.16em] text-band-muted uppercase sm:text-[0.66rem] sm:tracking-[0.2em]">
+                {business.wordmarkSub}
+              </span>
+            ) : null}
           </span>
         </SiteLink>
 

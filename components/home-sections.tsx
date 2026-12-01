@@ -15,16 +15,30 @@ import { GoogleMap } from './google-map';
 import { LogbookPage } from './logbook-page';
 import { OpenBadge } from './open-badge';
 import { SiteLink } from './site-link';
+import { studioStatusLocation } from './studio-details';
 import { TimeZoneNote } from './time-zone-note';
 import { asset } from '../lib/paths';
 
 const TEMPER_ORDER: readonly TemperColour[] = ['straw', 'bronze', 'purple', 'blue'];
 
-/** Splits "Get strong." into ["Get", "strong."] so desktop can stack one word per line. */
-function splitFirstWord(text: ReactNode): [ReactNode, ReactNode] | null {
-  if (typeof text !== 'string') return null;
-  const idx = text.indexOf(' ');
-  return idx > 0 ? [text.slice(0, idx), text.slice(idx + 1)] : null;
+/** Splits a short two-word phrase so desktop can stack one word per line. */
+function splitTwoWords(text: string): [string, string] | null {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  return words.length === 2 ? [words[0], words[1]] : null;
+}
+
+/** Split a headline string into primary and temper-accented visual groups. */
+function splitHeadlineGroups(text: string): [string, string] {
+  const sentences = text.match(/[^.!?]+[.!?]*/g)?.map(part => part.trim()).filter(Boolean) ?? [];
+  if (sentences.length >= 2) {
+    return [sentences[0], sentences.slice(1).join(' ')];
+  }
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (words.length >= 2) {
+    const mid = Math.ceil(words.length / 2);
+    return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+  }
+  return [text.trim(), ''];
 }
 
 /* ============================================================================
@@ -55,23 +69,28 @@ function HeroBody({ children }: { children: ReactNode }) {
 }
 
 function HeroStatusLine() {
+  const hasHours = business.hours.length > 0;
+  if (!hasHours && !studioStatusLocation) return null;
   return (
     <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted sm:mb-6">
-      <OpenBadge hours={business.hours} className="text-ink" />
-      <span aria-hidden="true" className="hidden h-px w-8 bg-line sm:inline-block" />
-      <span className="inline-flex items-center gap-1.5 text-muted">
-        <MapPinIcon className="h-3.5 w-3.5 text-primary-ink" />
-        <span>
-          {business.address.street} · {business.address.neighborhood}
+      {hasHours ? <OpenBadge hours={business.hours} className="text-ink" /> : null}
+      {hasHours && studioStatusLocation ? (
+        <span aria-hidden="true" className="hidden h-px w-8 bg-line sm:inline-block" />
+      ) : null}
+      {studioStatusLocation ? (
+        <span className="inline-flex items-center gap-1.5 text-muted">
+          <MapPinIcon className="h-3.5 w-3.5 text-primary-ink" />
+          <span>{studioStatusLocation}</span>
         </span>
-      </span>
+      ) : null}
     </div>
   );
 }
 
-function HeroHeading({ lineOne, lineTwo }: { lineOne: ReactNode; lineTwo: ReactNode }) {
-  const one = splitFirstWord(lineOne);
-  const two = splitFirstWord(lineTwo);
+function HeroHeading({ text }: { text: string }) {
+  const [lineOne, lineTwo] = splitHeadlineGroups(text);
+  const one = splitTwoWords(lineOne);
+  const two = lineTwo ? splitTwoWords(lineTwo) : null;
   return (
     <h1 className="font-display-poster text-[clamp(2.1rem,9.2vw,3.4rem)] text-ink sm:text-[4.6rem] lg:text-[clamp(4.5rem,8.1vw,8.4rem)]">
       <span className="block">
@@ -84,16 +103,18 @@ function HeroHeading({ lineOne, lineTwo }: { lineOne: ReactNode; lineTwo: ReactN
           lineOne
         )}
       </span>
-      <span className="temper-text is-heating inline-block lg:mt-[0.06em]">
-        {two ? (
-          <>
-            {two[0]} <br className="hidden lg:inline" />
-            {two[1]}
-          </>
-        ) : (
-          lineTwo
-        )}
-      </span>
+      {lineTwo ? (
+        <span className="temper-text is-heating inline-block lg:mt-[0.06em]">
+          {two ? (
+            <>
+              {two[0]} <br className="hidden lg:inline" />
+              {two[1]}
+            </>
+          ) : (
+            lineTwo
+          )}
+        </span>
+      ) : null}
     </h1>
   );
 }
@@ -140,7 +161,7 @@ function HeroActions({
 }
 
 const HERO_ART_ALT =
-  'Illustration of a lifter at the top of a deadlift in front of a power rack at 6am, with a belt, chalked hands, temper-coloured plates, a brick-arched Strip District window and a steel bridge beyond';
+  'Illustration of a lifter at the top of a deadlift in front of a power rack at 6am, with a belt, chalked hands, temper-coloured plates, a brick-arched studio window and a steel bridge beyond';
 
 /**
  * Hero artwork column: "6am at the rack" in a light (chalk) and dark (lit gym) version.
@@ -590,10 +611,12 @@ function VisitBandRoot({
   heading: ReactNode;
   ctaLabel: ReactNode;
 }) {
+  const hasAddress = Boolean(business.address.formatted);
+  const hasHours = business.hours.length > 0;
   return (
     <section aria-labelledby="home-visit-heading" className="relative overflow-hidden border-t-2 border-ink bg-surface py-16 sm:py-28">
       <div className="wrap-wide grid items-start gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+        <div className={hasAddress ? 'lg:col-span-5' : 'lg:col-span-8'}>
           <p className="eyebrow">{eyebrow}</p>
           <h2
             id="home-visit-heading"
@@ -602,60 +625,71 @@ function VisitBandRoot({
             {heading}
           </h2>
 
-          <div className="mt-8 space-y-2 text-base text-ink">
-            <p className="font-mono text-base font-bold">{business.address.formatted}</p>
-            <p className="text-muted">{business.address.directions}</p>
-            <p className="text-sm text-muted">{business.address.parking}</p>
-          </div>
+          {hasAddress || business.address.directions || business.address.parking || business.address.remoteCoverage ? (
+            <div className="mt-8 space-y-2 text-base text-ink">
+              {hasAddress ? <p className="font-mono text-base font-bold">{business.address.formatted}</p> : null}
+              {business.address.directions ? <p className="text-muted">{business.address.directions}</p> : null}
+              {business.address.parking ? <p className="text-sm text-muted">{business.address.parking}</p> : null}
+              {!hasAddress && business.address.remoteCoverage ? (
+                <p className="text-sm text-muted">{business.address.remoteCoverage}</p>
+              ) : null}
+            </div>
+          ) : null}
 
-          <div className="mt-8 border-y-2 border-ink py-5">
-            <OpenBadge hours={business.hours} className="text-ink" />
-            <dl className="mt-4 font-mono">
-              {business.hoursSummary.map(row => (
-                <div key={row.label} className="flex items-baseline justify-between gap-4 border-b border-dashed border-line py-2 last:border-0">
-                  <dt className="text-sm font-bold tracking-[0.1em] text-muted uppercase">{row.label}</dt>
-                  <dd className="text-lg font-bold text-ink sm:text-xl">{row.time}</dd>
-                </div>
-              ))}
-            </dl>
-            <TimeZoneNote />
-          </div>
+          {hasHours ? (
+            <div className="mt-8 border-y-2 border-ink py-5">
+              <OpenBadge hours={business.hours} className="text-ink" />
+              <dl className="mt-4 font-mono">
+                {business.hoursSummary.map(row => (
+                  <div key={row.label} className="flex items-baseline justify-between gap-4 border-b border-dashed border-line py-2 last:border-0">
+                    <dt className="text-sm font-bold tracking-[0.1em] text-muted uppercase">{row.label}</dt>
+                    <dd className="text-lg font-bold text-ink sm:text-xl">{row.time}</dd>
+                  </div>
+                ))}
+              </dl>
+              <TimeZoneNote />
+            </div>
+          ) : null}
 
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <SiteLink href="/contact/" className="button min-h-14 shadow-[5px_5px_0_0_var(--ink)]">
               {ctaLabel}
             </SiteLink>
-            <a
-              href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
-              className="inline-flex items-center gap-2 font-mono text-sm font-bold text-ink underline hover:text-primary-ink"
-            >
-              <PhoneIcon className="h-4 w-4 text-primary-ink" />
-              {business.phone}
-            </a>
+            {business.phone ? (
+              <a
+                href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                className="inline-flex items-center gap-2 font-mono text-sm font-bold text-ink underline hover:text-primary-ink"
+              >
+                <PhoneIcon className="h-4 w-4 text-primary-ink" />
+                {business.phone}
+              </a>
+            ) : null}
           </div>
         </div>
 
         {/* Map framed as a chalk-taped notice */}
-        <div className="relative lg:col-span-7 lg:mt-10 lg:rotate-[0.8deg]">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-3 left-8 z-10 h-7 w-24 -rotate-6 border border-ink/30 bg-temper-straw/85"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-3 right-8 z-10 h-7 w-24 rotate-3 border border-ink/30 bg-temper-blue/70"
-          />
-          <div className="border-2 border-ink bg-bg p-3 shadow-[10px_10px_0_0_var(--ink)]">
-            <GoogleMap
-              address={business.address.formatted}
-              title={`Map showing ${business.name} at ${business.address.formatted}`}
+        {hasAddress ? (
+          <div className="relative lg:col-span-7 lg:mt-10 lg:rotate-[0.8deg]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-3 left-8 z-10 h-7 w-24 -rotate-6 border border-ink/30 bg-temper-straw/85"
             />
-            <p className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-xs text-muted uppercase">
-              <span>{business.address.formatted}</span>
-              <span>{business.address.remoteCoverage}</span>
-            </p>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-3 right-8 z-10 h-7 w-24 rotate-3 border border-ink/30 bg-temper-blue/70"
+            />
+            <div className="border-2 border-ink bg-bg p-3 shadow-[10px_10px_0_0_var(--ink)]">
+              <GoogleMap
+                address={business.address.formatted}
+                title={`Map showing ${business.name} at ${business.address.formatted}`}
+              />
+              <p className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-xs text-muted uppercase">
+                <span>{business.address.formatted}</span>
+                {business.address.remoteCoverage ? <span>{business.address.remoteCoverage}</span> : null}
+              </p>
+            </div>
           </div>
-        </div>
+        ) : null}
       </div>
     </section>
   );

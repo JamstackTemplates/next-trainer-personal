@@ -47,17 +47,10 @@ export function businessStructuredData() {
     name: business.name,
     description: business.introduction,
     email: business.email,
-    telephone: business.phone,
+    ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: business.address.street,
-      addressLocality: business.address.locality,
-      addressRegion: business.address.region,
-      postalCode: business.address.postalCode,
-      addressCountry: business.address.country,
-    },
-    openingHoursSpecification,
+    ...(business.address.formatted ? { address: business.address.formatted } : {}),
+    ...(openingHoursSpecification.length > 0 ? { openingHoursSpecification } : {}),
     makesOffer,
   };
 }

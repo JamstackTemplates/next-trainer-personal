@@ -65,42 +65,50 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="border-t border-line pt-4">
-                  <p className="font-mono text-[0.7rem] font-bold tracking-[0.14em] text-muted uppercase">
-                    Phone
-                  </p>
-                  <a
-                    className="text-link mt-1 inline-flex items-center gap-2 font-mono text-base"
-                    href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
-                  >
-                    <PhoneIcon className="h-4 w-4 text-primary-ink" />
-                    {business.phone}
-                  </a>
-                </div>
+                {business.phone ? (
+                  <div className="border-t border-line pt-4">
+                    <p className="font-mono text-[0.7rem] font-bold tracking-[0.14em] text-muted uppercase">
+                      Phone
+                    </p>
+                    <a
+                      className="text-link mt-1 inline-flex items-center gap-2 font-mono text-base"
+                      href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                    >
+                      <PhoneIcon className="h-4 w-4 text-primary-ink" />
+                      {business.phone}
+                    </a>
+                  </div>
+                ) : null}
 
-                <div className="border-t border-line pt-4">
-                  <p className="font-mono text-[0.7rem] font-bold tracking-[0.14em] text-muted uppercase">
-                    Studio
-                  </p>
-                  <p className="mt-1 flex items-start gap-2 font-mono text-sm text-ink">
-                    <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" />
-                    <span>{business.address.formatted}</span>
-                  </p>
-                  <p className="mt-1.5 text-xs text-muted">{business.address.parking}</p>
-                </div>
+                {business.address.formatted ? (
+                  <div className="border-t border-line pt-4">
+                    <p className="font-mono text-[0.7rem] font-bold tracking-[0.14em] text-muted uppercase">
+                      Studio
+                    </p>
+                    <p className="mt-1 flex items-start gap-2 font-mono text-sm text-ink">
+                      <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" />
+                      <span>{business.address.formatted}</span>
+                    </p>
+                    {business.address.parking ? (
+                      <p className="mt-1.5 text-xs text-muted">{business.address.parking}</p>
+                    ) : null}
+                  </div>
+                ) : null}
 
-                <div className="border-t border-line pt-4">
-                  <OpenBadge hours={business.hours} className="text-ink" />
-                  <dl className="mt-3 space-y-1 font-mono text-xs">
-                    {business.hoursSummary.map(row => (
-                      <div key={row.label} className="flex justify-between gap-4">
-                        <dt className="text-muted">{row.label}</dt>
-                        <dd className="font-bold text-ink">{row.time}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <TimeZoneNote />
-                </div>
+                {business.hours.length > 0 ? (
+                  <div className="border-t border-line pt-4">
+                    <OpenBadge hours={business.hours} className="text-ink" />
+                    <dl className="mt-3 space-y-1 font-mono text-xs">
+                      {business.hoursSummary.map(row => (
+                        <div key={row.label} className="flex justify-between gap-4">
+                          <dt className="text-muted">{row.label}</dt>
+                          <dd className="font-bold text-ink">{row.time}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <TimeZoneNote />
+                  </div>
+                ) : null}
               </div>
             </div>
 
@@ -163,14 +171,19 @@ export default function ContactPage() {
                       straight to{' '}
                       <a className="text-link font-mono" href={`mailto:${business.email}`}>
                         {business.email}
-                      </a>{' '}
-                      or call{' '}
-                      <a
-                        className="text-link font-mono"
-                        href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
-                      >
-                        {business.phone}
-                      </a>{' '}
+                      </a>
+                      {business.phone ? (
+                        <>
+                          {' '}
+                          or call{' '}
+                          <a
+                            className="text-link font-mono"
+                            href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                          >
+                            {business.phone}
+                          </a>
+                        </>
+                      ) : null}{' '}
                       and we will reply within two working days to arrange your free call.
                     </p>
                   </div>
